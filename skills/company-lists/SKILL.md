@@ -11,6 +11,21 @@ Always run `previewOnly: true` first. It answers with the number of matching com
 and costs nothing. Then run with `previewOnly: false` and `maxResults` set to what the
 user needs (default 500; Free Apify plan: up to 100 per run, 500 rows a month).
 
+Two ways to run it:
+
+- **The tool** sends one HTTP request: `method: "POST"`, `path: "/"`, `body` = the
+  filters below. The companies come back in the same response as `{ items, summary }`,
+  with no run and no dataset. Up to **100 companies per request**. A `maxResults` above
+  100 is lowered to 100 without an error, so set it to the number needed and say so when
+  the list is cut at 100.
+- **`call-actor`** with `actor: "b2bsearch/company-database-search"`, the same filters
+  and `callOptions.maxTotalChargeUsd` starts a run: `maxResults` up to 50,000, rows in
+  a dataset (`get-dataset-items`). Use it for more than 100 companies or when the user
+  wants the dataset in the Apify Console.
+
+The free count works the same either way: `previewOnly: true` in a request answers with
+the number and charges nothing.
+
 Price: $1.50 per 1,000 rows. Rows come largest first (`sort: employee_count_desc`).
 
 Filters:
@@ -51,6 +66,9 @@ funding round. Misses are free. Check the tool description for the current price
 A company list is usually step one. Hand the domains to:
 
 - `b2bsearch--domain-to-decision-makers` for founders, C-level, VPs and directors
-  with the email that reaches them (see decision-makers-and-emails).
+  with the email that reaches them (see decision-makers-and-emails). The tool takes up
+  to 10 domains per request; a longer list goes through `call-actor`.
 - `b2bsearch--people-database-search` with `companyDomains` for the wider staff.
-- `b2bsearch--b2b-leads-finder` with `companyDomains` for staff with emails only.
+- `b2bsearch--b2b-leads-finder` with `companyDomains` for staff with emails only (the
+  tool returns up to 25 leads per request; more through `call-actor`, see
+  leads-with-emails).
