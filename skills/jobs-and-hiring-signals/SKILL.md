@@ -37,22 +37,48 @@ Inputs:
 - `employerHiring: true` adds, free, the employer's open postings now, postings in the
   last 7, 30 and 90 days and its top titles: the hiring-pace signal.
 - `decisionMakers: true` adds, after each job, the employer's founders, C-level, VPs
-  and directors as separate rows (`decisionMakersPerCompany`, default 3; $3.20 per
-  1,000 people).
+  and directors as separate rows (`decisionMakersPerCompany`, default 3;
+  `decisionMakerRoles` and `decisionMakerTitleKeywords` narrow them).
+- `decisionMakersByFunction: true` keeps the leaders of the job's own department
+  instead, read from the posting's title: a sales posting brings the CRO and the VP of
+  sales, an engineering posting the CTO and the engineering heads. Each row says the
+  department in `matchedFunction`. This is the person who feels the open role, so
+  prefer it when the user will write to them about that role.
+- `recruiters: true` adds the recruiters and talent partners on the employer's own
+  staff as separate rows (`_type: recruiter`, `recruitersPerCompany`, default 3), each
+  employer once per run. The posting itself names a recruiter on about one row in nine;
+  this finds them at the others.
 - `compact: true` cuts the description to 300 characters for context-limited agents.
 
-Price per job delivered is in the tool description.
+Each job row also carries the employer card, free: `companyWebsite`, `companyFounded`,
+`companyCity`, `companyRegion`, `companyDescription`, `fundingStage`, `lastFundingDate`,
+`lastFundingAmountUsd`. "Hiring and recently funded" is a filter on the rows, not a
+second lookup.
+
+Price per 1,000 jobs delivered: $1.60 on the Free and Starter plans, $1.40 on Scale,
+$1.20 on Business and up. Decision makers and recruiters are $3.20 per 1,000 people
+found; employers with none come back as free `no_decision_makers` rows. The price in
+the tool description applies if it differs.
 
 ## Employers behind a search: `b2bsearch/hiring-companies-finder` (via `call-actor`)
 
 Input: `jobTitles` (boolean allowed), `locations` (at least one country),
 `maxCompanies` (default 25; 0 means up to 2,000), `postedLimit` (`week`, `month`,
-`3months`), `previewOnly` for a free count, `decisionMakers: true` to add the people to
-contact, `excludeAgencies` (on by default).
+`3months`), `previewOnly` for a free count, `excludeAgencies` (on by default). The
+people to contact come from the same three switches as on the jobs tool:
+`decisionMakers`, `decisionMakersByFunction` (the department is read from your
+`jobTitles`) and `recruiters`, each capped per company (default 3, up to 25).
 
-Output: one row per employer, most matching postings first, with the company card, its
-hiring pace over 7, 30 and 90 days, levels and top titles, then the decision-maker rows.
-Price per employer is in the Actor description.
+Output: one row per employer, most matching postings first, with the company card
+(site, founding year, city, description, funding stage and last round), its hiring pace
+over 7, 30 and 90 days, levels and top titles, then the people rows
+(`_type: decision_maker` or `recruiter`, with `hasWorkEmail` / `hasPersonalEmail`).
+
+Price per 1,000 employers: $2.40 on the Free and Starter plans, $2.10 on Scale, $1.80 on
+Business and up; people rows are $3.20 per 1,000. The window is the last 180 days.
+
+To get emails for those people, pass the employers' domains to
+`b2bsearch--domain-to-decision-makers` (see decision-makers-and-emails).
 
 Use it when the user wants a list of companies, not of jobs. Use the jobs tool when
 the posting text itself matters.

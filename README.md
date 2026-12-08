@@ -14,8 +14,10 @@ rows it needs and pays per row through your Apify account.
 | `work-email-finder` | a work address from a name and a domain, with deliverability evidence |
 | `linkedin-job-search-api` | 50M+ job postings as hiring signals; free preview with breakdowns |
 
-Seven skills teach the agent the method: size first, cap the spend, keep lists clean,
-report what was skipped. See [skills/](skills/).
+Eight skills teach the agent the method: size first, cap the spend, keep lists clean,
+report what was skipped. They also cover the Actors reached through `call-actor`:
+funded companies, lookalikes, phone numbers, profile and email lookups, store owners on
+Shopify and WooCommerce, angel investors and funds. See [skills/](skills/).
 
 ## What the plugin connects to and sends
 
@@ -51,8 +53,8 @@ claude plugin install contact-finder@b2bsearch
 ```
 
 Pricing is per row delivered, printed in each tool's description (people rows from
-$0.95 per 1,000, leads with emails from $1.50 per 1,000, decision makers $3.20 per
-1,000). Nothing is charged per search; counts and previews are free. On the Free Apify
+$1.40 per 1,000, leads with emails from $1.50 per 1,000, decision makers from $3.20
+per 1,000). Nothing is charged per search; counts and previews are free. On the Free Apify
 plan each Actor gives an account 500 rows a month and up to 100 rows per run; the
 people and leads searches return up to 25 rows per run when an agent starts them.
 Any paid Apify plan lifts these limits.
@@ -170,7 +172,7 @@ plugin.json                 Agent Plugins 1.0.0 manifest
 .cursor-plugin/plugin.json  Cursor plugin manifest
 .claude-plugin/             Claude Code manifest and marketplace
 mcp.json / .mcp.json        the hosted MCP server
-skills/*/SKILL.md           seven skills (ready-made-tasks is generated)
+skills/*/SKILL.md           eight skills (ready-made-tasks is generated)
 commands/*.md               slash commands (generated)
 recipes/                    tasks.json and the command templates: edit these
 docs/grok-bot.md            connect today, without the listing
