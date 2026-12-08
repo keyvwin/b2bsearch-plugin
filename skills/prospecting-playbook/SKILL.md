@@ -1,6 +1,6 @@
 ---
 name: prospecting-playbook
-description: Start here for any B2B list, lead, account or market-sizing request made with the b2bsearch tools ("find me leads", "who should we sell to", "how many X are there in Y", "decision makers at these companies", "companies hiring for Z"). Routes the ask to the right tool, insists on the free count before any paid rows, sets the spend cap, says which tools answer in one request (with their caps) and which start a run with a dataset, and names the Actor ids for the long tail reachable through call-actor. Read it before calling any b2bsearch tool for the first time in a conversation.
+description: Start here for any B2B list, lead, account or market-sizing request made with the b2bsearch tools ("find me leads", "who should we sell to", "how many X are there in Y", "decision makers at these companies", "companies hiring for Z"). Routes the ask to the right tool, insists on the free count before any paid rows, sets the spend cap, tells a one-request tool (with its caps) from a tool that starts a run with a dataset, and names the Actor ids for the long tail reachable through call-actor. Read it before calling any b2bsearch tool for the first time in a conversation.
 ---
 
 # Prospecting playbook
@@ -48,11 +48,18 @@ A list built without step 2 costs money to discover it targeted the wrong people
 | Founders, C-level, VPs, directors at given domains, with email | `b2bsearch--domain-to-decision-makers` |
 | Work email for a known name at a known company | `b2bsearch--work-email-finder` |
 | Job postings as a signal; who is hiring; postings that mention a technology | `b2bsearch--linkedin-job-search-api` |
+| Store owners on Shopify or WooCommerce; angel investors, VC partners, funds | `call-actor`, see audience-lists |
+| Phone numbers, profiles or emails for people the user already has | `call-actor`, see decision-makers-and-emails |
 
 ### Request or run
 
-Three of these tools send one HTTP request instead of starting a run. The rows come back
-in the response as `{ items, summary }`, with no dataset, and each request is capped:
+Three of these tools can answer in one HTTP request instead of starting a run. The
+tool's own schema says which it is. A request tool takes `method`, `path`, `query` and
+`body`. A run tool takes the Actor's input fields directly, with `waitSecs`: treat it
+like every other tool here, the caps below do not apply to it.
+
+A request returns the rows in the response as `{ items, summary }`, with no dataset,
+and is capped:
 
 | Tool | Per request |
 |---|---|
@@ -60,9 +67,9 @@ in the response as `{ items, summary }`, with no dataset, and each request is ca
 | `b2bsearch--company-database-search` | up to 100 companies |
 | `b2bsearch--domain-to-decision-makers` | up to 10 domains and 25 people per domain (250 at most) |
 
-Call them with `method: "POST"`, `path: "/"` and the Actor's input fields as `body`
+Call a request tool with `method: "POST"`, `path: "/"` and the Actor's input fields as `body`
 (`fetch-actor-details` with `output: { serverInterface: true }` lists the operations).
-Use the tool for a small ask inside those numbers. Use `call-actor` with the Actor id
+Use a request for a small ask inside those numbers. Use `call-actor` with the Actor id
 (`b2bsearch/<name>`) and the same input for a bigger list, a repeat search with
 `excludeDatasets`, or anything that needs a dataset. A request behaves differently
 from a run in four ways:
@@ -94,13 +101,22 @@ schema when a field is unclear.
 | `b2bsearch/bulk-people-enrichment` | a CSV of emails, profile URLs or names |
 | `b2bsearch/hiring-companies-finder` | employers behind a job search, with hiring pace |
 | `b2bsearch/linkedin-email-finder` | email for a list of profile URLs |
+| `b2bsearch/profile-lookup` | full profile for a list of profile URLs |
+| `b2bsearch/linkedin-to-phone`, `b2bsearch/email-to-phone`, `b2bsearch/name-to-phone` | direct phone numbers for people the user already has |
+| `b2bsearch/social-handle-lookup` | the person behind an X, GitHub or Facebook handle |
 | `b2bsearch/sales-navigator-search` | run a saved Sales Navigator search URL |
+| `b2bsearch/former-employees-finder` | alumni of a company and where they work now |
+| `b2bsearch/b2b-leads-with-phones` | leads with an email and a verified mobile on every row |
+| `b2bsearch/full-icp-search` | companies, then the people in them, from one ICP input |
+| `b2bsearch/funded-companies-finder` | companies by stage, amount and date of their last round |
+| `b2bsearch/shopify-store-owner-leads` | owners and marketing leads of Shopify and WooCommerce stores (see audience-lists) |
+| `b2bsearch/angel-investor-database` | angels, VC partners and funds by sector and stage (see audience-lists) |
 
 `callOptions.maxTotalChargeUsd` on `call-actor` is a hard spend cap for the run.
 
 ## 4. How the answer comes back
 
-A request tool (the three in "Request or run") answers in the same call. `items` holds
+A request tool (see "Request or run") answers in the same call. `items` holds
 the rows, as a run would put them in a dataset. `summary` holds `found`, `misses`,
 `previews`, `errors`, `charged` (events billed, by name and count) and `message`, and
 `stopped`: `completed`, or why it ended early (`time_limit`, `free_plan_limit`, ...). A
@@ -127,6 +143,18 @@ it, it explains the gap between the count and the delivery.
 - `mustHave`: deliver and charge only rows with what the user needs (an email, a
   phone), the rest are skipped free.
 - `updatedAfter`: leave out stale records when freshness matters.
+- `seniority` plus `departments` instead of long title lists: the level and the
+  function are read from the title in any wording or language (see people-search).
+
+### Paid add-ons are switches
+
+Several tools add a field to the row and charge for it only when it is found: emails
+(`includeEmails` on `domain-to-decision-makers` and `new-hires-finder`), direct phones
+(`includePhones`) and social links (`includeSocialLinks`). Some are on unless turned
+off. Before a paid run, read the switches in the tool's schema and turn off what the
+user did not ask for. A row with a switch off still says what is on record
+(`hasWorkEmail`, `phoneOnRecord`, `socialLinksOnRecord`), so the user can buy that field
+later for the rows that have it.
 
 ## 6. Reporting to the user
 
