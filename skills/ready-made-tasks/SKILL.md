@@ -1,6 +1,6 @@
 ---
 name: ready-made-tasks
-description: "Tested inputs for 32 B2B data jobs on the b2bsearch Actors, each a public Apify task page: lead lists from an ideal customer profile, free market counts, mobile numbers and emails for people you already have, decision makers and teams at a list of companies, hiring and job-change signals, company lists by funding, and cleaning sign-ups and CRM exports. Start from the closest job's input instead of building filters from scratch, run its free count or preview first, state the most the run can cost and run with a spend cap. Use for \"is there a ready task for this\", \"what input should I use\", \"show me an example\", or any b2bsearch request that matches a job in the index."
+description: "Tested inputs for 31 B2B data jobs on the b2bsearch Actors, each a public Apify task page: lead lists from an ideal customer profile, free market counts, mobile numbers and emails for people you already have, decision makers and teams at a list of companies, hiring and job-change signals, company lists by funding, and cleaning sign-ups and CRM exports. Start from the closest job's input instead of building filters from scratch, run its free count or preview first, state the most the run can cost and run with a spend cap. Use for \"is there a ready task for this\", \"what input should I use\", \"show me an example\", or any b2bsearch request that matches a job in the index."
 ---
 
 # Ready-made tasks
@@ -55,7 +55,6 @@ last column, one file per group. Read only the file you need.
 | 16 | [Every employee, then contacts only where needed](https://apify.com/b2bsearch/company-employees/examples/all-employees-by-company-domain) | `company-employees` | count | [have-companies.md](have-companies.md) |
 | 17 | [Engineers at a company you recruit from](https://apify.com/b2bsearch/company-employees/examples/engineers-at-a-company) | `company-employees` | count | [have-companies.md](have-companies.md) |
 | 18 | [The CEO and founders of a list of companies](https://apify.com/b2bsearch/domain-to-decision-makers/examples/ceo-and-founders-by-company-domain) | `domain-to-decision-makers` | lookup | [have-companies.md](have-companies.md) |
-| 19 | [The email format of a domain](https://apify.com/b2bsearch/company-email-format-finder/examples/email-format-of-company-domains) | `company-email-format-finder` | lookup | [have-companies.md](have-companies.md) |
 | 20 | [Companies hiring account executives right now](https://apify.com/b2bsearch/hiring-companies-finder/examples/companies-hiring-account-executives-us) | `hiring-companies-finder` | preview | [signal.md](signal.md) |
 | 21 | [New senior hires at your target accounts](https://apify.com/b2bsearch/new-hires-finder/examples/new-hires-at-target-accounts) | `new-hires-finder` | count | [signal.md](signal.md) |
 | 22 | [Former employees and where they are now](https://apify.com/b2bsearch/former-employees-finder/examples/former-employees-of-a-company) | `former-employees-finder` | preview | [signal.md](signal.md) |
@@ -66,7 +65,7 @@ last column, one file per group. Read only the file you need.
 | 27 | [Clean up a column of messy domains](https://apify.com/b2bsearch/domain-to-company/examples/domain-to-company-name) | `domain-to-company` | lookup | [companies.md](companies.md) |
 | 28 | [Qualify inbound sign-ups by email](https://apify.com/b2bsearch/reverse-email-lookup/examples/qualify-inbound-signups-by-email) | `reverse-email-lookup` | lookup | [clean.md](clean.md) |
 | 29 | [Where do your customer contacts work now](https://apify.com/b2bsearch/profile-lookup/examples/where-do-my-contacts-work-now) | `profile-lookup` | lookup | [clean.md](clean.md) |
-| 30 | [A CRM export with a bit of everything](https://apify.com/b2bsearch/waterfall-lead-enrichment/examples/crm-export-to-emails-and-phones) | `waterfall-lead-enrichment` | lookup | [clean.md](clean.md) |
+| 30 | [A CRM export with emails, profile URLs and names](https://apify.com/b2bsearch/bulk-people-enrichment/examples/enrich-csv-of-emails-urls-and-names) | `bulk-people-enrichment` | lookup | [clean.md](clean.md) |
 | 31 | [Recently funded US startups with their founders](https://apify.com/b2bsearch/full-icp-search/examples/recently-funded-us-startups-founders) | `full-icp-search` | preview | [icp-search.md](icp-search.md) |
 | 32 | [Funded startups hiring their first sales reps](https://apify.com/b2bsearch/full-icp-search/examples/funded-startups-hiring-first-sales-reps) | `full-icp-search` | preview | [icp-search.md](icp-search.md) |
 

@@ -108,22 +108,4 @@ Variant, [CTOs and Engineering Leaders at a List of Companies](https://apify.com
 {"domains":["netlify.com","sentry.io","grafana.com","clickup.com","airtable.com"],"roles":["cxo","vp","director"],"titleKeywords":["cto","chief technology officer","engineering"],"maxPerCompany":3}
 ```
 
-## 19. The email format of a domain
-
-[Task page](https://apify.com/b2bsearch/company-email-format-finder/examples/email-format-of-company-domains) · `b2bsearch/company-email-format-finder`
-
-When: You have a name and a company and need to know how the company writes its addresses.
-
-```json
-{"domains":["stripe.com","n26.com","linear.app","hubspot.com","gong.io"],"sampleLimit":200}
-```
-
-Free step: No count: at most the number of domains times the price per confirmed domain.
-
-Returns: pattern such as first.last, how many real addresses confirm it, how strongly they agree, and masked samples.
-
-Watch out: Domains without evidence are free.
-
-Next: The real address of a named person: work email by name and domain.
-
 Source: [recipes/tasks.json](https://github.com/keyvwin/b2bsearch-plugin/blob/main/recipes/tasks.json).

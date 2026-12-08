@@ -32,7 +32,6 @@
         16,
         17,
         18,
-        19,
         20,
         21,
         22,
@@ -60,7 +59,7 @@
         "champion-moves",
         "qualify-signup"
       ],
-      "skillDescription": "Tested inputs for 32 B2B data jobs on the b2bsearch Actors, each a public Apify task page: lead lists from an ideal customer profile, free market counts, mobile numbers and emails for people you already have, decision makers and teams at a list of companies, hiring and job-change signals, company lists by funding, and cleaning sign-ups and CRM exports. Start from the closest job's input instead of building filters from scratch, run its free count or preview first, state the most the run can cost and run with a spend cap. Use for \"is there a ready task for this\", \"what input should I use\", \"show me an example\", or any b2bsearch request that matches a job in the index."
+      "skillDescription": "Tested inputs for 31 B2B data jobs on the b2bsearch Actors, each a public Apify task page: lead lists from an ideal customer profile, free market counts, mobile numbers and emails for people you already have, decision makers and teams at a list of companies, hiring and job-change signals, company lists by funding, and cleaning sign-ups and CRM exports. Start from the closest job's input instead of building filters from scratch, run its free count or preview first, state the most the run can cost and run with a spend cap. Use for \"is there a ready task for this\", \"what input should I use\", \"show me an example\", or any b2bsearch request that matches a job in the index."
     },
     "full-icp-search": {
       "tasks": [
@@ -82,7 +81,6 @@
         16,
         17,
         18,
-        19,
         20,
         21,
         22,
@@ -110,7 +108,7 @@
         "champion-moves",
         "qualify-signup"
       ],
-      "skillDescription": "Tested inputs for 32 B2B data jobs on the b2bsearch Actors, each a public Apify task page: lead lists from an ideal customer profile, free market counts, mobile numbers and emails for people you already have, decision makers and teams at a list of companies, hiring and job-change signals, company lists by funding, recently funded startups with their founders, and cleaning sign-ups and CRM exports. Start from the closest job's input instead of building filters from scratch, run its free count or preview first, state the most the run can cost and run with a spend cap. Use for \"is there a ready task for this\", \"what input should I use\", \"show me an example\", or any ICP, lead or account request that matches a job in the index."
+      "skillDescription": "Tested inputs for 31 B2B data jobs on the b2bsearch Actors, each a public Apify task page: lead lists from an ideal customer profile, free market counts, mobile numbers and emails for people you already have, decision makers and teams at a list of companies, hiring and job-change signals, company lists by funding, recently funded startups with their founders, and cleaning sign-ups and CRM exports. Start from the closest job's input instead of building filters from scratch, run its free count or preview first, state the most the run can cost and run with a spend cap. Use for \"is there a ready task for this\", \"what input should I use\", \"show me an example\", or any ICP, lead or account request that matches a job in the index."
     },
     "b2b-leads-finder": {
       "tasks": [
@@ -1031,32 +1029,6 @@
       ]
     },
     {
-      "n": 19,
-      "group": "have-companies",
-      "job": "The email format of a domain",
-      "actor": "b2bsearch/company-email-format-finder",
-      "taskUrl": "https://apify.com/b2bsearch/company-email-format-finder/examples/email-format-of-company-domains",
-      "title": "Find the Email Format of Any Company by Domain",
-      "input": {
-        "domains": [
-          "stripe.com",
-          "n26.com",
-          "linear.app",
-          "hubspot.com",
-          "gong.io"
-        ],
-        "sampleLimit": 200
-      },
-      "problem": "You have a name and a company and need to know how the company writes its addresses.",
-      "free": {
-        "kind": "lookup",
-        "note": "No count: at most the number of domains times the price per confirmed domain."
-      },
-      "returns": "pattern such as first.last, how many real addresses confirm it, how strongly they agree, and masked samples.",
-      "next": "The real address of a named person: work email by name and domain.",
-      "gotcha": "Domains without evidence are free."
-    },
-    {
       "n": 20,
       "group": "signal",
       "job": "Companies hiring account executives right now",
@@ -1502,33 +1474,25 @@
     {
       "n": 30,
       "group": "clean",
-      "job": "A CRM export with a bit of everything",
-      "actor": "b2bsearch/waterfall-lead-enrichment",
-      "taskUrl": "https://apify.com/b2bsearch/waterfall-lead-enrichment/examples/crm-export-to-emails-and-phones",
-      "title": "Enrich a CRM Export: Emails, Phones and Profiles",
+      "job": "A CRM export with emails, profile URLs and names",
+      "actor": "b2bsearch/bulk-people-enrichment",
+      "taskUrl": "https://apify.com/b2bsearch/bulk-people-enrichment/examples/enrich-csv-of-emails-urls-and-names",
+      "title": "Enrich a CSV of Emails, Profile URLs and Names in Bulk",
       "input": {
-        "csv": "https://api.apify.com/v2/key-value-stores/3QjjLxhysmMUbUbyX/records/sample-waterfall.csv",
-        "contacts": true
+        "csv": "https://api.apify.com/v2/key-value-stores/3QjjLxhysmMUbUbyX/records/sample-people.csv",
+        "contacts": true,
+        "includePhones": true,
+        "includeSocialLinks": true,
+        "compact": false
       },
-      "problem": "Each row of the CSV carries a different key: an email, a profile URL, a name with a company, a domain.",
+      "problem": "Each row of the CSV carries a different key: an email, a profile URL, a name with a company domain.",
       "free": {
         "kind": "lookup",
         "note": "No count: at most the row count times the price per found row; misses are free."
       },
-      "returns": "Each row resolved by its strongest key to a profile (or a company for a bare domain), with contacts when contacts is on.",
-      "next": "People-only files: the bulk enrichment task.",
-      "gotcha": "csv takes a public URL of the file; up to 50,000 rows.",
-      "also": [
-        {
-          "actor": "b2bsearch/bulk-people-enrichment",
-          "taskUrl": "https://apify.com/b2bsearch/bulk-people-enrichment/examples/enrich-csv-of-emails-urls-and-names",
-          "title": "Enrich a CSV of Emails, Profile URLs and Names in Bulk",
-          "input": {
-            "csv": "https://api.apify.com/v2/key-value-stores/3QjjLxhysmMUbUbyX/records/sample-people.csv",
-            "contacts": true
-          }
-        }
-      ]
+      "returns": "Each row resolved by its strongest key to a profile with title, company and location, plus emails and phones when contacts is on.",
+      "next": "Rows that are only a name and a domain: work email by name and domain.",
+      "gotcha": "csv takes a public URL of the file; up to 50,000 rows."
     },
     {
       "n": 31,

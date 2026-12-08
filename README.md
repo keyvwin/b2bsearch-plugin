@@ -80,7 +80,7 @@ most the run can cost, waits for your yes and then runs with a spend cap.
 | `/champion-moves` | Find your champions who moved. |
 | `/qualify-signup` | Qualify inbound sign-ups by email, Gmail included. |
 
-The `ready-made-tasks` skill holds 32 tested inputs, each a public Apify task page:
+The `ready-made-tasks` skill holds 31 tested inputs, each a public Apify task page:
 
 
 Generated from [recipes/tasks.json](https://github.com/keyvwin/b2bsearch-plugin/blob/main/recipes/tasks.json).
@@ -138,6 +138,10 @@ https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/people-dat
 
 Streamable HTTP, OAuth 2.1 with dynamic client registration; an `Authorization:
 Bearer <apify token>` header works where OAuth is not available.
+
+### Other agents
+
+`npx skills add keyvwin/b2bsearch-plugin` installs the skills for Codex, Cursor, Gemini CLI and other agents that read SKILL.md
 
 ## Try it
 
