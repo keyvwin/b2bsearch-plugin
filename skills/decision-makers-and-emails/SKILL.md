@@ -7,9 +7,25 @@ description: Find the people to contact at specific companies and the email that
 
 ## Who to contact at a company: `b2bsearch--domain-to-decision-makers`
 
-Input: `domains` (up to 500 per run, URLs are reduced to the domain), `roles` (default
-`cxo`, `founder`, `vp`, `director`), `maxPerCompany` (default 10, maximum 100),
-`titleKeywords` to keep only, say, marketing or finance.
+Input: `domains` (up to 500 per run, 10 per tool request; URLs are reduced to the
+domain), `roles` (default `cxo`, `founder`, `vp`, `director`), `maxPerCompany` (default
+10, maximum 100 in a run, 25 in a tool request), `titleKeywords` to keep only, say,
+marketing or finance.
+
+Two ways to run it:
+
+- **The tool** sends one HTTP request: `method: "POST"`, `path: "/"`, `body` = the input
+  above. The people come back in the same response as `{ items, summary }`, with no run
+  and no dataset. Up to **10 domains per request and 25 people per domain**, 250 people
+  at most. More than 10 domains is refused with an error and nothing is charged; a
+  `maxPerCompany` above 25 is lowered to 25 without an error.
+- **`call-actor`** with `actor: "b2bsearch/domain-to-decision-makers"`, the same input
+  and `callOptions.maxTotalChargeUsd` starts a run: up to 500 domains and 100 people per
+  company, rows in a dataset (`get-dataset-items`).
+
+Use the tool for a handful of companies. Use `call-actor` for a list of more than 10
+domains, for more than 25 people per company, or when the user wants the dataset in the
+Apify Console.
 
 Rows are ordered founder plus CEO first, then the rest of the C-level, VPs, directors,
 so a small cap returns the top of the company. Each row: name, title, seniority,
@@ -48,7 +64,9 @@ and charges only rows that have what you need. Prices are in each Actor's descri
 ## Rules
 
 - Prefer the decision-makers tool over a roster when the ask is "who do I talk to".
-- One run per list, not one run per domain: all these tools take lists.
+- One request or run per list, not one per domain: all these tools take lists. A list of
+  more than 10 domains is one `call-actor` run, not a string of tool requests (an
+  account may have two requests open at a time, one on the Free plan; more get a 429).
 - Tell the user whether each email is a work or a personal address; `emailType` or the
   field name says which.
 - B2B use only. Do not look up a private individual who is not acting for a company.

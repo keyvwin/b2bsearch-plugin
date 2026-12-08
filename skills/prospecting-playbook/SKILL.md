@@ -1,6 +1,6 @@
 ---
 name: prospecting-playbook
-description: Start here for any B2B list, lead, account or market-sizing request made with the b2bsearch tools ("find me leads", "who should we sell to", "how many X are there in Y", "decision makers at these companies", "companies hiring for Z"). Routes the ask to the right tool, insists on the free count before any paid rows, sets the spend cap, explains how runs and datasets come back, and names the Actor ids for the long tail reachable through call-actor. Read it before calling any b2bsearch tool for the first time in a conversation.
+description: Start here for any B2B list, lead, account or market-sizing request made with the b2bsearch tools ("find me leads", "who should we sell to", "how many X are there in Y", "decision makers at these companies", "companies hiring for Z"). Routes the ask to the right tool, insists on the free count before any paid rows, sets the spend cap, says which tools answer in one request (with their caps) and which start a run with a dataset, and names the Actor ids for the long tail reachable through call-actor. Read it before calling any b2bsearch tool for the first time in a conversation.
 ---
 
 # Prospecting playbook
@@ -31,8 +31,10 @@ is ambiguous ("people in Berlin"), ask what it is for before running anything.
 3. Say the number and the price of the rows the user asked for. Wait for a yes when
    the run would cost more than a few dollars.
 4. Run for rows with the cap set: `maxResults` or `limit` or `maxPerCompany`. The
-   default caps are generous; set them to the number the user actually needs.
-5. Read the rows with `get-dataset-items` (`limit`, `fields`, `clean: true`).
+   default caps are generous; set them to the number the user actually needs. Check
+   the number against "Request or run" below to choose between the tool and `call-actor`.
+5. Read the rows: from the response of a request, with `get-dataset-items` (`limit`,
+   `fields`, `clean: true`) after a run.
 
 A list built without step 2 costs money to discover it targeted the wrong people.
 
@@ -46,6 +48,36 @@ A list built without step 2 costs money to discover it targeted the wrong people
 | Founders, C-level, VPs, directors at given domains, with email | `b2bsearch--domain-to-decision-makers` |
 | Work email for a known name at a known company | `b2bsearch--work-email-finder` |
 | Job postings as a signal; who is hiring; postings that mention a technology | `b2bsearch--linkedin-job-search-api` |
+
+### Request or run
+
+Three of these tools send one HTTP request instead of starting a run. The rows come back
+in the response as `{ items, summary }`, with no dataset, and each request is capped:
+
+| Tool | Per request |
+|---|---|
+| `b2bsearch--b2b-leads-finder` | up to 25 leads |
+| `b2bsearch--company-database-search` | up to 100 companies |
+| `b2bsearch--domain-to-decision-makers` | up to 10 domains and 25 people per domain (250 at most) |
+
+Call them with `method: "POST"`, `path: "/"` and the Actor's input fields as `body`
+(`fetch-actor-details` with `output: { serverInterface: true }` lists the operations).
+Use the tool for a small ask inside those numbers. Use `call-actor` with the Actor id
+(`b2bsearch/<name>`) and the same input for a bigger list, a repeat search with
+`excludeDatasets`, or anything that needs a dataset. A request behaves differently
+from a run in four ways:
+
+- A `maxResults` or `maxPerCompany` above the cap is lowered to it without an error.
+  Read `summary.found` and never assume the list is as long as you asked for.
+- More than 10 domains, or `excludeDatasets`, is refused with an error and nothing is
+  charged. A request cannot read the datasets in the user's account.
+- An account may have two requests open at a time (one on the Free plan); more get a
+  429 with a `Retry-After`. Send one request per list. A list too long for one request
+  is one `call-actor` run, not a loop of requests.
+- It has no `callOptions.maxTotalChargeUsd`: its spend is capped by the numbers above.
+
+The other tools (`b2bsearch--people-database-search`, `b2bsearch--work-email-finder`,
+`b2bsearch--linkedin-job-search-api`) and `call-actor` start a run as before.
 
 The long tail runs through `call-actor` with `actor` set to the id and `input` as the
 Actor expects. `fetch-actor-details` with `output: { inputSchema: true }` returns the
@@ -66,22 +98,31 @@ schema when a field is unclear.
 
 `callOptions.maxTotalChargeUsd` on `call-actor` is a hard spend cap for the run.
 
-## 4. How a run comes back
+## 4. How the answer comes back
 
-A tool call returns the run summary: status, `datasetId`, item count, the field list.
+A request tool (the three in "Request or run") answers in the same call. `items` holds
+the rows, as a run would put them in a dataset. `summary` holds `found`, `misses`,
+`previews`, `errors`, `charged` (events billed, by name and count) and `message`, and
+`stopped`: `completed`, or why it ended early (`time_limit`, `free_plan_limit`, ...). A
+reply that comes back cut off ("the start of a longer body") held more than one request
+can carry: ask for fewer rows or use `call-actor`.
+
+Every other tool call, and `call-actor`, starts a run and returns the run summary:
+status, `datasetId`, item count, the field list.
 With the default `waitSecs` (30) most runs finish inside the call; a large run returns
 `RUNNING` with a `nextStep`, poll it with `get-actor-run`. Then fetch rows with
 `get-dataset-items`. Ask for `compact: true` on people tools (2 KB per person instead of
 10 KB) and use `fields` to project only what the answer needs.
 
 Rows that were skipped (no email, over the per-company cap, already delivered in an
-earlier dataset) are counted in a single `_note` row; read it, it explains the gap
-between the count and the delivery.
+earlier dataset) are counted in a single `_note` row (in `items` for a request); read
+it, it explains the gap between the count and the delivery.
 
 ## 5. Keeping lists clean
 
 - `excludeCompanyDomains`: customers, competitors, the user's own company.
-- `excludeDatasets`: earlier runs; nobody in them is delivered or charged again.
+- `excludeDatasets`: earlier runs; nobody in them is delivered or charged again. Runs
+  only: a repeat search that skips earlier people goes through `call-actor`.
 - `maxPerCompany`: no single employer fills the list.
 - `mustHave`: deliver and charge only rows with what the user needs (an email, a
   phone), the rest are skipped free.
@@ -90,6 +131,10 @@ between the count and the delivery.
 ## 6. Reporting to the user
 
 Give the count, the number delivered, what was skipped and why, the price actually
-charged (the run summary carries it), and the dataset id so the user can open the rows
-in Apify Console or export CSV and Excel from there. Label emails as work or personal.
+charged (the run summary carries it; a request's `summary.charged` lists the events
+billed, to multiply by the per-row price), and for a run the dataset id so the user can
+open the rows in Apify Console or export CSV and Excel from there. A request leaves no
+dataset: if the user wants one, say so and offer the same search through `call-actor`.
+When the answer is cut at a request cap, say how many rows the cap allowed and that
+more needs a run. Label emails as work or personal.
 Never claim an address was verified unless a verification field says so.
