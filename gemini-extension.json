@@ -1,0 +1,11 @@
+{
+  "name": "b2bsearch",
+  "version": "1.3.1",
+  "description": "B2B lead lists with work emails and phone numbers, decision makers by domain, company lists and hiring signals from the b2bsearch Actors on Apify, through the Apify MCP server",
+  "mcpServers": {
+    "b2bsearch": {
+      "httpUrl": "https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/people-database-search,b2bsearch/b2b-leads-finder,b2bsearch/company-database-search,b2bsearch/domain-to-decision-makers,b2bsearch/work-email-finder,b2bsearch/linkedin-job-search-api&client=b2bsearch-plugin",
+      "description": "Apify MCP server with the b2bsearch Actors; sign in with your Apify account on first use"
+    }
+  }
+}
