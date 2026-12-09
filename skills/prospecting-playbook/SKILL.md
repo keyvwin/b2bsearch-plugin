@@ -53,7 +53,7 @@ A list built without step 2 costs money to discover it targeted the wrong people
 
 ### Request or run
 
-Three of these tools can answer in one HTTP request instead of starting a run. The
+Five of these tools can answer in one HTTP request instead of starting a run. The
 tool's own schema says which it is. A request tool takes `method`, `path`, `query` and
 `body`. A run tool takes the Actor's input fields directly, with `waitSecs`: treat it
 like every other tool here, the caps below do not apply to it.
@@ -66,6 +66,8 @@ and is capped:
 | `b2bsearch--b2b-leads-finder` | up to 25 leads |
 | `b2bsearch--company-database-search` | up to 100 companies |
 | `b2bsearch--domain-to-decision-makers` | up to 10 domains and 25 people per domain (250 at most) |
+| `b2bsearch--people-database-search` | up to 25 people; `count` and `market` stay free, with at most 3 segments and 10 countries per market segment |
+| `b2bsearch--linkedin-job-search-api` | up to 25 jobs, or 3 when `decisionMakers` or `recruiters` is on (at most 10 of each per employer) |
 
 Call a request tool with `method: "POST"`, `path: "/"` and the Actor's input fields as `body`
 (`fetch-actor-details` with `output: { serverInterface: true }` lists the operations).
@@ -76,8 +78,8 @@ from a run in four ways:
 
 - A `maxResults` or `maxPerCompany` above the cap is lowered to it without an error.
   Read `summary.found` and never assume the list is as long as you asked for.
-- More than 10 domains, or `excludeDatasets`, is refused with an error and nothing is
-  charged. A request cannot read the datasets in the user's account.
+- More than 10 domains, `excludeDatasets` or `newJobsOnly` is refused with an error and
+  nothing is charged. A request cannot read the datasets in the user's account.
 - An account may have two requests open at a time (one on the Free plan); more get a
   429 with a `Retry-After`. Send one request per list. A list too long for one request
   is one `call-actor` run, not a loop of requests.

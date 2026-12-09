@@ -16,6 +16,12 @@ by country, seniority, employment type, industry, top employers, titles and citi
 charge. Then run with `previewOnly: false` and `limit` set to what the user needs
 (default 100; 0 means up to 10,000). `limit` is the spend cap.
 
+When the tool is a request tool (its schema takes `method`, `path` and `body`), one call
+returns up to 25 jobs, or 3 jobs when `decisionMakers` or `recruiters` is on, and a
+higher `limit` is lowered without an error. The preview stays free. For more jobs, or
+for `newJobsOnly`, use `call-actor` with `b2bsearch/linkedin-job-search-api` and the
+same input
+
 Inputs:
 
 - `titleSearch`: one query per line, whole words, boolean allowed:

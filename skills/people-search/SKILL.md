@@ -26,6 +26,11 @@ off. Off, the row leaves the field out and says `phoneOnRecord` or `socialLinksO
 instead. The price in the tool description is the one that applies if it differs from
 this table.
 
+When the tool is a request tool (its schema takes `method`, `path` and `body`), send the
+input as `body`: `count` and `market` stay free, and `people` returns up to 25 rows per
+request. A bigger list, or a rerun with `excludeDatasets`, goes through `call-actor` with
+`b2bsearch/people-database-search` and the same input (prospecting-playbook, Request or run)
+
 ## Workflow
 
 1. Translate the ask into filters. Keep the list of title words short (at most 10) and
