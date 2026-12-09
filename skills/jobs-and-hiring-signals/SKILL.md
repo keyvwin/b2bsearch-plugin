@@ -90,3 +90,11 @@ the posting text itself matters.
   say so when the user plans outreach on it.
 - Not for job seekers looking for openings to apply to; the plugin's purpose is B2B
   research.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn Jobs Database API](https://apify.com/b2bsearch/linkedin-job-search-api)
+- [Companies Hiring Now](https://apify.com/b2bsearch/hiring-companies-finder)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+<!-- actor-links:end -->

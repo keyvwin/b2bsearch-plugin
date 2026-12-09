@@ -94,3 +94,10 @@ person is investing now: it means there is evidence on record that they have inv
 - Label each email as a store, work or personal address.
 - B2B outreach and research only: a pitch to a store about a product for stores, a
   founder raising a round. Not for consumer marketing to the people on the list.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Shopify Store Leads with Owner Emails](https://apify.com/b2bsearch/shopify-store-owner-leads)
+- [Angel Investors & VC Database](https://apify.com/b2bsearch/angel-investor-database)
+<!-- actor-links:end -->

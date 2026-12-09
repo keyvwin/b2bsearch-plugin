@@ -114,3 +114,20 @@ Older ids still run but are no longer developed. Use the current one instead:
 - Tell the user whether each email is a work or a personal address; `emailType` or the
   field name says which.
 - B2B use only. Do not look up a private individual who is not acting for a company.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [Reverse Email Lookup](https://apify.com/b2bsearch/reverse-email-lookup)
+- [Email to LinkedIn Profile Finder](https://apify.com/b2bsearch/email-to-linkedin)
+- [LinkedIn Profile URL Finder by Name & Company Domain](https://apify.com/b2bsearch/name-to-profile)
+- [LinkedIn Profile Scraper](https://apify.com/b2bsearch/profile-lookup)
+- [LinkedIn Email Finder](https://apify.com/b2bsearch/linkedin-email-finder)
+- [LinkedIn Phone Number Finder](https://apify.com/b2bsearch/linkedin-to-phone)
+- [Email to Phone Number Finder](https://apify.com/b2bsearch/email-to-phone)
+- [Phone Number Finder by Name & Company](https://apify.com/b2bsearch/name-to-phone)
+- [GitHub, X & Facebook Handle to LinkedIn Profile Finder](https://apify.com/b2bsearch/social-handle-lookup)
+- [Bulk LinkedIn Profile Scraper & Email Enrichment](https://apify.com/b2bsearch/bulk-people-enrichment)
+<!-- actor-links:end -->

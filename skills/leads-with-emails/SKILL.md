@@ -111,3 +111,12 @@ write a first line without another lookup. A `_note` row summarises what was ski
 - Do not promise deliverability: the address is on record and live as of its
   `_freshness` date; it is not re-verified at request time.
 - B2B outbound only. Not for consumer lists or for contacting a named private person.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [B2B Leads Finder & Scraper](https://apify.com/b2bsearch/b2b-leads-finder)
+- [LinkedIn People Search Scraper](https://apify.com/b2bsearch/people-database-search)
+- [Leads Scraper with Mobile Numbers & Emails](https://apify.com/b2bsearch/b2b-leads-with-phones)
+- [Full ICP Search](https://apify.com/b2bsearch/full-icp-search)
+<!-- actor-links:end -->

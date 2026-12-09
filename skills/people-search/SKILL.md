@@ -102,3 +102,12 @@ record is; `updatedAfter` filters on it.
 - Do not pay for `contacts` when the user only needs names and titles.
 - Do not use this tool to find job candidates for recruiting or to look up a named
   private individual; it is a B2B tool.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn People Search Scraper](https://apify.com/b2bsearch/people-database-search)
+- [LinkedIn Sales Navigator Scraper with Emails](https://apify.com/b2bsearch/sales-navigator-search)
+- [Former Employees Finder](https://apify.com/b2bsearch/former-employees-finder)
+- [LinkedIn Company Employees Scraper](https://apify.com/b2bsearch/company-employees)
+<!-- actor-links:end -->
