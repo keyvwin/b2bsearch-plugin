@@ -1,8 +1,8 @@
 {
   "name": "b2bsearch-data",
   "displayName": "B2bsearch Data",
-  "version": "1.3.0",
-  "description": "B2B people and company data as tools for Claude: count a segment for free, then pull people with live emails, decision makers by website domain, company lists with funding, work emails by name and domain, and job postings as hiring signals. Runs the b2bsearch Actors through Apify's hosted MCP server; you pay per row on your own Apify account, with 500 free rows a month per Actor.",
+  "version": "1.4.0",
+  "description": "Company data and work emails as tools for Claude: count and list companies by country, industry, headcount and last funding round, get company cards for domains you already have, find lookalikes of your best customers, and find the work email of a named person at a company domain. Work data only. Runs the b2bsearch Actors through Apify's hosted MCP server; you pay per row on your own Apify account",
   "author": {
     "name": "B2bsearch Data",
     "url": "https://apify.com/b2bsearch"
@@ -10,17 +10,16 @@
   "homepage": "https://apify.com/b2bsearch",
   "privacyPolicyUrl": "https://docs.apify.com/legal/privacy-policy",
   "supportUrl": "https://github.com/keyvwin/b2bsearch-plugin/issues",
-  "documentationUrl": "https://github.com/keyvwin/b2bsearch-plugin#readme",
+  "documentationUrl": "https://github.com/keyvwin/b2bsearch-plugin/tree/directory#readme",
   "repository": "https://github.com/keyvwin/b2bsearch-plugin",
   "license": "MIT",
   "keywords": [
     "b2bsearch",
     "mcp",
     "b2b",
-    "leads",
-    "prospecting",
-    "email-finder",
-    "jobs",
+    "company-data",
+    "firmographics",
+    "work-email",
     "apify"
   ]
 }
