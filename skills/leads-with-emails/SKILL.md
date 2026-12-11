@@ -35,15 +35,20 @@ Apify Console.
 
 ## Workflow
 
-1. Size the segment first with `b2bsearch--people-database-search` in `mode: "count"`
-   (free). Leads with an email are a fraction of that count, usually a third to a half,
-   so expect fewer rows than the count.
+1. Size the segment first, free: `previewOnly: true` on `b2bsearch--b2b-leads-finder`
+   answers one row with the number of people who match the filters and charges nothing,
+   as does `b2bsearch--people-database-search` in `mode: "count"`. Leads with an email
+   are a fraction of that count, usually a third to a half, so expect fewer rows than
+   the count.
 2. Pick the way from the number the user needs. 25 or fewer: the request tool, with
    `maxResults` set to that number. More than 25: `call-actor` with `maxResults` set to
    it (default 100, maximum 10,000) and `callOptions.maxTotalChargeUsd`. `maxResults` is
    the spend cap either way.
 3. Request: read the leads from `items` and the counts from `summary` (`found`,
-   `charged`, `stopped`). Run: read rows with `get-dataset-items`.
+   `charged`, `stopped`, `costUsd`). When `summary.hasMore` is true, `summary.next` holds
+   the `excludePersonIds` for the next page, so nobody is bought twice. The same request
+   sent again within ten minutes gets the first answer and is not charged again. Run:
+   read rows with `get-dataset-items`.
 
 A request does not refuse a `maxResults` above 25: it lowers it to 25 and answers. Never
 ask it for more and then present 25 leads as the whole list; say that the rest needs a
