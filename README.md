@@ -1,7 +1,5 @@
 # B2bsearch Data: company data and work emails for Claude
 
-<img src=".claude-plugin/icon.png" width="64" height="64" alt="b2bsearch logo">
-
 This is the work-data build of the b2bsearch plugin, published in the Claude plugin directory. It returns work data only: company records, and work email addresses on a company's own domain
 
 | Tool | What it does |
@@ -40,7 +38,6 @@ In Claude: open the plugin directory and add **B2bsearch Data**. Run `/mcp` to s
 
 ```
 .claude-plugin/plugin.json   plugin manifest
-.claude-plugin/icon.png      icon
 .mcp.json                    the Apify hosted MCP server with four Actors
 skills/company-lists/        company search, company cards, lookalikes
 skills/work-emails/          work email by name and domain

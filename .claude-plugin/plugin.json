@@ -1,7 +1,7 @@
 {
   "name": "b2bsearch-data",
   "displayName": "B2bsearch Data",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Company data and work emails as tools for Claude: count and list companies by country, industry, headcount and last funding round, get company cards for domains you already have, find lookalikes of your best customers, and find the work email of a named person at a company domain. Work data only. Runs the b2bsearch Actors through Apify's hosted MCP server; you pay per row on your own Apify account",
   "author": {
     "name": "B2bsearch Data",
