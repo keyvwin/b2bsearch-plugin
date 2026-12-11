@@ -8,11 +8,12 @@ description: Build a lead list where every row has a live email, with the b2bsea
 `b2bsearch--b2b-leads-finder` returns only people who have an email on record. The
 address is at the current employer when there is one, otherwise a personal mailbox.
 Addresses at earlier employers never count. Each lead also carries the professional
-profile URL and the X, GitHub and Facebook links on record, at no extra cost.
+profile URL and the X, GitHub and Facebook links on record.
 
 Price per 1,000 leads delivered: $3 on the Free Apify plan, $2.50 on Starter, $2 on
 Scale, $1.50 on Business and up. A mobile number, when asked for and found, adds $5 /
-$4 / $3.50 / $3 per 1,000. People without an email are skipped free. Free plan: up to 25 leads per run when an agent starts it (100 from the Apify
+$4 / $3.50 / $3 per 1,000. Social links are free until 25 Dec 2026, then $1.50 /
+$1.25 / $1 / $0.75 per 1,000 leads that have one. People without an email are skipped free. Free plan: up to 25 leads per run when an agent starts it (100 from the Apify
 Console), 500 rows a month per account. The tool description's price applies if it differs.
 
 ## Two ways to run it
@@ -78,7 +79,8 @@ run.
   one in four US decision makers), charged only on leads that have one. Left off, the
   row says `phoneOnRecord` so the user can see how many numbers a second pass would add.
 - `includeSocialLinks` (on unless turned off) puts the X, GitHub and Facebook links on
-  the row, free.
+  the row: free until 25 Dec 2026, then charged only on leads that have one. Off, the
+  row says `socialLinksOnRecord`.
 - `maxPerCompany` to spread the list across accounts (in a request, at most 25).
 - `excludeDatasets` with earlier runs so a weekly rerun delivers only new people. Runs
   only: a request cannot read the user's datasets and refuses it with an error, so
