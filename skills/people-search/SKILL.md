@@ -1,6 +1,6 @@
 ---
 name: people-search
-description: Search people by job title, seniority, employer, company size, industry, past employer, city or tenure with the b2bsearch--people-database-search tool. Use when the user wants a list of people matching a profile ("CTOs at fintechs in Germany", "ops leaders who left Stripe after 2023", "fractional CFOs in the UK"), wants to know how many such people exist, or wants a market breakdown before buying rows. Counts and breakdowns are free; rows are paid per person. Also the tool for "everyone currently at these companies" (set companyDomains).
+description: People search and ICP sizing for B2B prospecting, with the b2bsearch--people-database-search tool. Filters are job title, seniority, employer, company size, industry, past employer, city and tenure; counts and market breakdowns are free and rows are paid per person. Use for "CTOs at fintechs in Germany", "ops leaders who left Stripe after 2023", "fractional CFOs in the UK", "how many people match our ICP", "TAM for this persona", "which countries have the most heads of RevOps", "everyone currently at these companies" (set companyDomains). For a list with an email on every row use leads-with-emails.
 ---
 
 # People search

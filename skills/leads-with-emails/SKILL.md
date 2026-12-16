@@ -1,6 +1,6 @@
 ---
 name: leads-with-emails
-description: Build a lead list where every row has a live email, with the b2bsearch--b2b-leads-finder tool. Use when the user wants contacts they can email now ("200 VPs of sales at US SaaS companies with emails", "leads for our outbound campaign"), wants to re-run a saved Apollo people search without an Apollo seat (paste the Apollo URL), or needs verified mobile numbers on the leads. People without an email are skipped free, so this is the tool for outbound; for sizing a market or pulling people without contacts use people-search instead.
+description: B2B lead generation with a live email on every row, with the b2bsearch--b2b-leads-finder tool. Job title, seniority, country, industry and company size in, an outreach-ready lead list out; people without an email are skipped free. Use for "find me leads", "200 VPs of sales at US SaaS companies with emails", "a cold email list for our campaign", "leads for Instantly, Smartlead, HubSpot or Pipedrive" (as a CSV to import), "run my Apollo search without an Apollo seat" (paste the Apollo URL), or leads with verified mobile numbers. For sizing a market or pulling people without contacts use people-search instead.
 ---
 
 # Leads with emails

@@ -1,6 +1,6 @@
 ---
 name: prospecting-playbook
-description: Start here for any B2B list, lead, account or market-sizing request made with the b2bsearch tools ("find me leads", "who should we sell to", "how many X are there in Y", "decision makers at these companies", "companies hiring for Z"). Routes the ask to the right tool, insists on the free count before any paid rows, sets the spend cap, tells a one-request tool (with its caps) from a tool that starts a run with a dataset, and names the Actor ids for the long tail reachable through call-actor. Read it before calling any b2bsearch tool for the first time in a conversation.
+description: Start here for B2B prospecting, lead generation, account research or market sizing with the b2bsearch tools ("find me leads", "build a prospect list", "who should we sell to", "how many X are there in Y", "decision makers at these companies", "companies hiring for Z", "enrich our HubSpot contacts"). Routes the ask to the right tool, insists on the free count before any paid rows, sets the spend cap, tells a one-request tool (with its caps) from a tool that starts a run with a dataset, and names the Actor ids for the long tail reachable through call-actor. Read it before calling any b2bsearch tool for the first time in a conversation.
 ---
 
 # Prospecting playbook
@@ -49,6 +49,7 @@ A list built without step 2 costs money to discover it targeted the wrong people
 | Work email for a known name at a known company | `b2bsearch--work-email-finder` |
 | Job postings as a signal; who is hiring; postings that mention a technology | `b2bsearch--linkedin-job-search-api` |
 | Store owners on Shopify or WooCommerce; angel investors, VC partners, funds | `call-actor`, see audience-lists |
+| Records in HubSpot, Salesforce, Pipedrive or Attio to fill, dedupe or check for job changes | see crm-enrichment |
 | Phone numbers, profiles or emails for people the user already has | `call-actor`, see decision-makers-and-emails |
 
 ### Request or run

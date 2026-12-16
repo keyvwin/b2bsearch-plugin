@@ -1,6 +1,6 @@
 ---
 name: company-lists
-description: Build company lists and look companies up, with b2bsearch--company-database-search (filter 115M companies by country, industry, HQ city, founding year, headcount and last funding round; free count preview) and, through call-actor, b2bsearch/funded-companies-finder (companies by the stage, amount and date of their last round), b2bsearch/lookalike-company-finder (similar companies from seed domains) and b2bsearch/domain-to-company (firmographics for a list of domains). Use when the user wants target accounts, a funded-companies list, lookalikes of their best customers, or company cards for domains they already have.
+description: Company search, company enrichment by domain and target account lists for B2B sales and ABM. b2bsearch--company-database-search filters 115M companies by country, industry, HQ city, founding year, headcount and last funding round, with a free count first; through call-actor, b2bsearch/funded-companies-finder lists companies by the stage, amount and date of their last round, b2bsearch/lookalike-company-finder finds similar companies from seed domains and b2bsearch/domain-to-company returns the company card for a list of domains. Use for "build a target account list", "how many SaaS companies are there in Germany", "Series A companies that raised this year", "lookalikes of our best customers", "add industry, size and funding to these domains", "firmographics for the accounts in HubSpot, Salesforce or Pipedrive".
 ---
 
 # Company lists

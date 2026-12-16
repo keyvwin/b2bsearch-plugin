@@ -1,6 +1,6 @@
 ---
 name: jobs-and-hiring-signals
-description: Use job postings as a buying or market signal with b2bsearch--linkedin-job-search-api (50M+ postings, boolean title and description search, employer size, industry, seniority, salary, applicants, expired jobs; free preview with breakdowns) and, through call-actor, b2bsearch/hiring-companies-finder (the employers behind a job search, most open postings first, with hiring pace and the people to contact). Use when the user asks who is hiring for a role, which companies are growing a team, which employers mention a technology in their postings, how many jobs match a search, or wants decision makers at companies that are hiring.
+description: Hiring signals and job postings as buying intent for B2B sales. b2bsearch--linkedin-job-search-api searches 50M+ postings by title, description keywords, technology, employer size, industry, seniority, salary and applicants, expired jobs included, with a free preview and breakdowns; b2bsearch/hiring-companies-finder (through call-actor) lists the employers behind a search, most open postings first, with hiring pace and the people to contact. Use for "which companies are hiring SDRs", "who is growing a data team", "companies that mention HubSpot or Snowflake in job ads", "how many jobs match this search", "decision makers at companies that are hiring", "tech stack from job postings". Not for finding a job or a candidate.
 ---
 
 # Jobs and hiring signals

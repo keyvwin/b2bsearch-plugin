@@ -14,10 +14,12 @@ rows it needs and pays per row through your Apify account.
 | `work-email-finder` | a work address from a name and a domain, with deliverability evidence |
 | `linkedin-job-search-api` | 50M+ job postings as hiring signals; free preview with breakdowns |
 
-Eight skills teach the agent the method: size first, cap the spend, keep lists clean,
+Nine skills teach the agent the method: size first, cap the spend, keep lists clean,
 report what was skipped. They also cover the Actors reached through `call-actor`:
 funded companies, lookalikes, phone numbers, profile and email lookups, store owners on
-Shopify and WooCommerce, angel investors and funds. See [skills/](skills/).
+Shopify and WooCommerce, angel investors and funds. The `crm-enrichment` skill fills gaps,
+finds duplicate contacts and catches job changes in HubSpot, Salesforce, Pipedrive or Attio,
+through the CRM connector you already use or an export. See [skills/](skills/).
 
 ## What the plugin connects to and sends
 
