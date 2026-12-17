@@ -196,6 +196,10 @@ grok-bot/*.txt              setup messages for the three ready bots (Prospecting
 MIT licence. Issues and requests: the GitHub issue tracker of this repository.
 
 <!-- actor-links:start -->
+## Guides
+
+Step-by-step guides with prompts and inputs to copy: [B2B lead generation guide](https://blog.sputnik.io/b2b-lead-generation-guide). It links every guide by task: lead lists, work emails, CRM enrichment for HubSpot, Salesforce and Attio, n8n workflows, and Claude Code sessions
+
 ## Apify Actors used here
 
 - [LinkedIn People Search Scraper](https://apify.com/b2bsearch/people-database-search)
